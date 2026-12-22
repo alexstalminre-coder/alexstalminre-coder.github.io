@@ -2,9 +2,10 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<meta name="description" content="Сайты для салонов, мастерских и автосервисов от 3 000 ₽. Попробуйте выбрать время стрижки или рассчитать стоимость ремонта.">
 <link rel="icon" href="icon.svg">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Алексей — сайты для бизнеса</title>
+<title>Алексей | Сайты для малого бизнеса</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -17,33 +18,50 @@
 <section class="intro">
   <div>
     <h1>Делаю сайты<br><em>для бизнеса</em></h1>
-    <p>Я Алексей, веб-разработчик. Делаю сайты для мастерских, салонов и сервисов. На них можно выбрать мастера, сверить цены или посчитать стоимость работ.</p>
-    <a class="button red" href="#work">Смотреть проекты</a>
+    <p>Я Алексей. Соберу для вашей мастерской или салона страницу с ценами, примерами работ и контактами. Стоимость от 3 000 ₽.</p>
+    <a class="button red" href="#work">Смотреть работы</a>
   </div>
-  <img src="mac.svg" alt="Улыбающийся ретрокомпьютер">
+  <img src="mac.svg" width="510" height="416" style="height:auto" alt="Улыбающийся ретрокомпьютер">
 </section>
 <section id="work">
-  <h2>Мои работы</h2>
+  <h2>Примеры сайтов</h2>
   <div class="grid">
-    <a href="blade.html"><div class="cover blade"><small>БАРБЕРШОП</small>Black Blade</div><div class="caption">Black Blade <span>Запись на стрижку</span></div></a>
-    <a href="motor.html"><div class="cover motor"><small>АВТОСЕРВИС</small>МОТОР<span>+</span></div><div class="caption">Мотор+ <span>Расчёт стоимости</span></div></a>
+    <a href="blade.html"><div class="cover blade"><small>БАРБЕРШОП</small>Black Blade</div><div class="caption">Black Blade <span>Выбрать время стрижки</span></div></a>
+    <a href="motor.html"><div class="cover motor"><small>АВТОСЕРВИС</small>МОТОР<span>+</span></div><div class="caption">Мотор+ <span>Посчитать стоимость ремонта</span></div></a>
   </div>
 </section>
 <section id="services">
-  <h2>Услуги</h2>
+  <h2>Услуги и цены</h2>
   <div class="row"><b>Одностраничный сайт</b><div>Соберу на одной странице услуги, цены, примеры работ и контакты. Настрою мобильную версию.</div><strong>от 3 000 ₽</strong></div>
-  <div class="row"><b>Доработка сайта</b><div>Обновлю тексты и фото, поправлю вёрстку или добавлю калькулятор стоимости.</div><strong>По запросу</strong></div>
+  <div class="row"><b>Доработка сайта</b><div>Поправлю вёрстку на телефоне, заменю фотографии или добавлю расчёт цены по вашему прайсу.</div><strong>По запросу</strong></div>
 </section>
 <section id="brief">
   <h2>Связаться со мной</h2>
   <p>Расскажите о задаче. Если сайт уже есть, пришлите ссылку.</p>
   <input aria-label="Электронная почта" readonly value="alex.stalminre@gmail.com">
-  <button class="button red">Скопировать почту</button>
+  <button class="button red">Скопировать адрес</button>
   <output aria-live="polite"></output>
 </section>
+<details id="terms">
+  <summary>Как договориться о работе</summary>
+  <p>Напишите, что должен уметь сайт, и приложите примеры, если они есть. До начала работы согласуем состав страниц, стоимость, сроки и порядок оплаты в переписке. Цена на странице ориентировочная. Заказать или оплатить услугу прямо на сайте нельзя.</p>
+  <p>Black Blade и Мотор+ показывают, как могут работать выбор времени и расчёт цены. Это концепты. Через них нельзя забронировать визит или заказать ремонт.</p>
+</details>
+<details id="data">
+  <summary>Как обрабатываются данные</summary>
+  <p>Выбор услуг и времени в примерах обрабатывает ваш браузер. Сайт не отправляет эти сведения мастеру или в автосервис. На страницах нет сторонних счётчиков и рекламных трекеров.</p>
+  <p>Кнопка «Обсудить проект» открывает почтовую программу. Если вы отправите письмо, я получу ваш адрес и содержание сообщения, чтобы ответить на запрос. По вопросам об удалении переписки пишите на <a href="mailto:alex.stalminre@gmail.com">alex.stalminre@gmail.com</a>.</p>
+  <p>При посещении опубликованной версии <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages</a> регистрирует IP-адрес в целях безопасности.</p>
+</details>
 </main>
 <footer><a href="#">Наверх</a>Алексей</footer>
 <script>
+function revealDetails() {
+  const panel = document.getElementById(location.hash.slice(1))
+  if (panel?.tagName === 'DETAILS') panel.open = true
+}
+window.addEventListener('hashchange', revealDetails)
+revealDetails()
 const field = document.querySelector('input')
 const statusText = document.querySelector('output')
 document.querySelector('button').onclick = async () => {
@@ -57,4 +75,3 @@ document.querySelector('button').onclick = async () => {
 }
 </script>
 </body></html>
-

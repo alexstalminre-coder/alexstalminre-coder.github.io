@@ -1,4 +1,4 @@
-:root { --accent: #e83c20; }
+:root { --accent: #bc321d; }
 * {box-sizing:border-box}
 html {scroll-behavior:smooth}
 body {background:#faf8f2;color:#1b1916;margin:auto;width:min(88%,1210px);font: 1rem/1.5 Arial,sans-serif}
@@ -7,10 +7,10 @@ header,footer,.caption,nav,.brand,.intro {display:flex;align-items:center;justif
 header {padding:22px 0;border-bottom:1px solid #ccc9bf}
 .brand {font-size:1.55rem;font-weight:bold;letter-spacing:-1px}
 nav {gap:36px;font-weight:500}
-nav a:hover,footer a:hover {color:var(--accent)}
-.button {display:inline-block;border:0;border-radius:50px;color:white;background:#1b1916;padding:12px 23px;font:bold .94rem/1.4 Arial;cursor:pointer;transition:transform .2s}
+
+.button {display:inline-block;border:0;color:white;background:#1b1916;padding:12px 23px;font:bold .94rem/1.4 Arial;cursor:pointer}
 .red {background:var(--accent);padding:16px 27px;font-size:1rem}
-.button:hover {transform:translateY(-3px)}
+
 .intro {padding:clamp(42px,5vw,82px) 0}
 .intro img {width:40%;margin-right:2%}
 h1,h2,p {margin:0}
@@ -20,12 +20,12 @@ p {max-width:510px;color:#514e49;font-size:clamp(1.05rem,1.45vw,1.25rem);margin:
 section:not(.intro),footer {border-top:1px solid #ccc9bf;padding:36px 0 64px}
 h2 {font-size:clamp(2rem,3.3vw,3rem);line-height:1.1;letter-spacing:-.055em;margin-bottom:30px}
 .grid {display:grid;grid-template-columns:1fr 1fr;gap:26px}
-.cover {isolation:isolate;position:relative;overflow:hidden;border-radius:16px;text-align:center;padding-top:16%;aspect-ratio:1.65;color:white;font:italic 5vw Georgia}
-.cover:before {content:"";position:absolute;inset:0;background:linear-gradient(#130b0860,#140901ac),url(blade.jpg) center/cover;z-index:-1;transition:transform .5s}
-.grid a:hover .cover:before {transform:scale(1.05)}
-small {font: bold .82rem Arial;display:block;letter-spacing:.24em;margin-bottom:8px;color:#ebc992}
-.motor {font:bold italic 5vw Arial;letter-spacing:-.07em}
-.motor:before {background:linear-gradient(#05132880,#02132cde),url(motor.jpg) center/cover}
+.cover {isolation:isolate;position:relative;overflow:hidden;text-align:center;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;aspect-ratio:1.65;color:white;font:italic min(5vw,4.4rem) Georgia}
+.cover:before {content:"";position:absolute;inset:0;background:url(blade.jpg) center/cover #25140d88;background-blend-mode:multiply;z-index:-1}
+
+small {width:100%;font: bold .82rem Arial;display:block;letter-spacing:.24em;margin-bottom:8px;color:#ebc992}
+.motor {font:bold italic min(5vw,4.4rem) Arial;letter-spacing:-.07em}
+.motor:before {background:url(motor.jpg) center/cover #10243caa;background-blend-mode:multiply}
 .motor small {color:white}
 .motor span {color:#ff6722}
 .caption {margin-top:14px;font-weight:bold;font-size:1.28rem}
@@ -46,7 +46,7 @@ nav {display:none}
 .brand {font-size:1.2rem}
 header .button {font-size:.85rem;padding:10px 14px}
 .intro {display:block;padding:40px 0 24px}
-h1 {font-size:13vw}
+h1 {font-size:12.6vw}
 .intro p {max-width:100%;margin:18px 0}
 .intro img {display:block;width:75%;max-width:290px;margin:18px auto 0}
 .grid,.row {grid-template-columns:1fr}
@@ -57,4 +57,14 @@ section:not(.intro),footer {padding:28px 0}
 footer {font-size:.9rem}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-input {display:block;width:100%;font:bold clamp(1.1rem,4vw,2.4rem) Arial;background:none;color:inherit;border:0;padding:0;margin:0 0 24px}
+input {display:block;width:100%;font:bold clamp(1rem,4vw,2.4rem) Arial;background:none;color:inherit;border:0;padding:0;margin:0 0 24px}
+:focus-visible {outline:3px solid #1460a7;outline-offset:5px}
+nav a:hover,.grid a:hover .caption span,footer a:hover {text-decoration:underline;text-underline-offset:4px}
+.caption span{color:var(--accent);font-weight:bold;font-size:1rem}
+details{border-top:1px solid #ccc9bf;padding:20px 0}
+summary{cursor:pointer;font-size:1.12rem;font-weight:bold}
+details p{max-width:70ch;font-size:1rem;margin:14px 0}
+details a{text-decoration:underline;overflow-wrap:anywhere}
+@media(max-width:480px){.intro img{width:57%}.cover{font-size:11vw}.row strong{color:var(--accent)}}
+.intro img{flex:none}
+@media (min-width:691px){.intro>div{width:58%}}
