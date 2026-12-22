@@ -1,5 +1,5 @@
 *{box-sizing:border-box}
-body{margin:0;background:#14120f;color:#faf3e6;font:1.1rem/1.5 Arial;--accent:#ebc992;--photo:url(blade.jpg)}
+.example{min-height:100vh;margin:0;background:#14120f;color:#faf3e6;font:1.1rem/1.5 Arial;--accent:#ebc992;--photo:url(blade.jpg)}
 .motor{background:#071731;color:white;--accent:#ff782f;--photo:url(motor.jpg)}
 header,section{padding:20px 8vw}
 header,label,.slots{display:flex;align-items:center;justify-content:space-between}
