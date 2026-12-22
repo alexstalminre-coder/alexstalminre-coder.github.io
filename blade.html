@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<link rel="icon" href="icon.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Black Blade · Барбершоп</title>
+<link rel="stylesheet" href="demo.css">
+</head>
+<body class="blade">
+<header><a href="index.html#work">К портфолио</a><span>Концепт</span></header>
+<main>
+<section>
+<b>МУЖСКАЯ ПАРИКМАХЕРСКАЯ</b>
+<h1>Black Blade</h1>
+<p>Классические стрижки и уход за бородой. Каждый день с 10 до 21.</p>
+<a class="cta" href="#form">Выбрать время</a>
+</section>
+<form id="form">
+<h2>Запись к мастеру</h2>
+<p>Выберите одну услугу.</p>
+<label><input name="service" type="radio" value="1500" checked>Мужская стрижка<strong></strong></label>
+<label><input name="service" type="radio" value="900" >Оформление бороды<strong></strong></label>
+<label><input name="service" type="radio" value="2100" >Стрижка и борода<strong></strong></label>
+<div class="slots">
+<label>Мастер<select id="master"><option>Артём</option><option>Михаил</option></select></label>
+<label>День<select id="day"><option>Завтра</option><option>Послезавтра</option></select></label>
+<label>Время<select id="time"><option>11:00</option><option>15:30</option><option>19:00</option></select></label>
+</div>
+<output aria-live="polite"></output>
+<button class="cta">Посмотреть детали</button><p>Предварительный выбор без бронирования.</p>
+</form>
+</main>
+<dialog><h2>Детали визита</h2><p></p><button class="cta" onclick="this.closest('dialog').close()">Закрыть</button></dialog>
+<script>
+const form = document.querySelector('form')
+const items = [...form.querySelectorAll('input')]
+const rub = n => Number(n).toLocaleString('ru-RU') + ' ₽'
+function update(){
+  let sum = 0
+  for (const item of items) {
+    item.nextElementSibling.textContent = rub(item.value)
+    if (item.checked) sum += Number(item.value)
+  }
+  form.querySelector('output').textContent = 'Итого — ' + rub(sum)
+}
+form.onchange = update
+update()
+form.onsubmit = event => {
+  event.preventDefault()
+  const modal = document.querySelector('dialog')
+  const choice = items.find(item => item.checked)
+  modal.querySelector('p').textContent = choice.nextSibling.textContent + ' · ' + rub(choice.value) + '. ' + form.elements.day.value + ' в ' + form.elements.time.value + '. Мастер — ' + form.elements.master.value + '.'
+  modal.showModal()
+}
+</script>
+</body></html>

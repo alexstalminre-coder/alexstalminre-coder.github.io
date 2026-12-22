@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<link rel="icon" href="icon.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>МОТОР+ · Автосервис</title>
+<link rel="stylesheet" href="demo.css">
+</head>
+<body class="motor">
+<header><a href="index.html#work">К портфолио</a><span>Концепт</span></header>
+<main>
+<section>
+<b>АВТОСЕРВИС</b>
+<h1>МОТОР+</h1>
+<p>Замена масла, фильтров и колодок. Выберите работы и узнайте, во сколько обойдётся обслуживание.</p>
+<a class="cta" href="#form">Рассчитать стоимость</a>
+</section>
+<form id="form">
+<h2>Стоимость работ</h2>
+<p>Отметьте нужные работы. Запчасти и расходные материалы оплачиваются отдельно.</p>
+<label><input name="service" type="checkbox" value="900" checked>Замена масла<strong></strong></label>
+<label><input name="service" type="checkbox" value="400" >Замена воздушного фильтра<strong></strong></label>
+<label><input name="service" type="checkbox" value="1200" >Диагностика подвески<strong></strong></label>
+<label><input name="service" type="checkbox" value="1800" >Замена передних колодок<strong></strong></label>
+
+<output aria-live="polite"></output>
+<button type="reset" class="cta">Вернуть исходный расчёт</button>
+</form>
+</main>
+<script>
+const form = document.querySelector('form')
+const items = [...form.querySelectorAll('input')]
+const rub = n => Number(n).toLocaleString('ru-RU') + ' ₽'
+function update(){
+  let sum = 0
+  for (const item of items) {
+    item.nextElementSibling.textContent = rub(item.value)
+    if (item.checked) sum += Number(item.value)
+  }
+  form.querySelector('output').textContent = 'Итого — ' + rub(sum)
+}
+form.onchange = update
+form.onreset = () => setTimeout(update,0)
+update()
+
+</script>
+</body></html>

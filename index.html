@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="icon.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Алексей — сайты для бизнеса</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html">Алексей</a>
+  <nav><a href="#work">Проекты</a><a href="#services">Услуги</a></nav>
+  <a class="button" href="mailto:alex.stalminre@gmail.com">Обсудить проект</a>
+</header>
+<main>
+<section class="intro">
+  <div>
+    <h1>Делаю сайты<br><em>для бизнеса</em></h1>
+    <p>Я Алексей, веб-разработчик. Делаю сайты для мастерских, салонов и сервисов. На них можно выбрать мастера, сверить цены или посчитать стоимость работ.</p>
+    <a class="button red" href="#work">Смотреть проекты</a>
+  </div>
+  <img src="mac.svg" alt="Улыбающийся ретрокомпьютер">
+</section>
+<section id="work">
+  <h2>Мои работы</h2>
+  <div class="grid">
+    <a href="blade.html"><div class="cover blade"><small>БАРБЕРШОП</small>Black Blade</div><div class="caption">Black Blade <span>Запись на стрижку</span></div></a>
+    <a href="motor.html"><div class="cover motor"><small>АВТОСЕРВИС</small>МОТОР<span>+</span></div><div class="caption">Мотор+ <span>Расчёт стоимости</span></div></a>
+  </div>
+</section>
+<section id="services">
+  <h2>Услуги</h2>
+  <div class="row"><b>Одностраничный сайт</b><div>Соберу на одной странице услуги, цены, примеры работ и контакты. Настрою мобильную версию.</div><strong>от 3 000 ₽</strong></div>
+  <div class="row"><b>Доработка сайта</b><div>Обновлю тексты и фото, поправлю вёрстку или добавлю калькулятор стоимости.</div><strong>По запросу</strong></div>
+</section>
+<section id="brief">
+  <h2>Связаться со мной</h2>
+  <p>Расскажите о задаче. Если сайт уже есть, пришлите ссылку.</p>
+  <input aria-label="Электронная почта" readonly value="alex.stalminre@gmail.com">
+  <button class="button red">Скопировать почту</button>
+  <output aria-live="polite"></output>
+</section>
+</main>
+<footer><a href="#">Наверх</a>Алексей</footer>
+<script>
+const field = document.querySelector('input')
+const statusText = document.querySelector('output')
+document.querySelector('button').onclick = async () => {
+  field.select()
+  try {
+    await navigator.clipboard.writeText(field.value)
+    statusText.textContent = 'Адрес скопирован.'
+  } catch {
+    statusText.textContent = document.execCommand('copy') ? 'Скопировано' : 'Выделенный текст можно скопировать вручную.'
+  }
+}
+</script>
+</body></html>
+
